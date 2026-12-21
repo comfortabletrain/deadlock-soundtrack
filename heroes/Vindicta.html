@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vindicta — Deadlock</title>
+  <link rel="stylesheet" href="../styles.css"/>
+</head>
+<!-- data-hero-key links this page to the matching entry in ../data/heroes.js -->
+<body data-hero-key="Vindicta">
+  <header class="site-nav">
+    <a class="nav-brand" href="../index.html">
+      <span class="eye-mark" id="brandEye"></span>
+      <span>DEADLOCK</span>
+    </a>
+    <nav class="nav-actions">
+      <a class="btn btn-ghost" href="../index.html">← All Heroes</a>
+      <a class="btn btn-ghost" href="Victor.html">← Victor</a>
+      <a class="btn btn-ghost" href="Violet.html">Violet →</a>
+    </nav>
+  </header>
+
+  <main class="hero-page-stage">
+    <!-- Full-page blurred background image (automatically matches the selected Portrait/Gameplay tab) -->
+    <div class="hero-backdrop" aria-hidden="true">
+      <img class="hero-backdrop-img" id="heroBackdropImg" alt="" style="opacity:0;"/>
+      <div class="hero-backdrop-scrim"></div>
+    </div>
+
+    <div class="hero-page-content">
+      <section class="hero-top-grid">
+        <div>
+          <!-- Official Deadlock hero type and tags (edit here if you want to change or remove them) -->
+          <div class="hero-kicker">Marksman · Sniper · Soaring · One Shot Kill</div>
+          <h1 class="hero-display-name">Vindicta</h1>
+          <!-- ADD YOUR OWN DESCRIPTION HERE (optional):
+          <p style="margin-top:0.75rem;color:var(--cream);max-width:52ch;">
+            Why this song fits Vindicta...
+          </p>
+          -->
+        </div>
+
+        <!-- Character image card: portrait automatically merged over its background photo -->
+        <aside class="hero-art-showcase">
+          <div class="hero-art-viewport" id="heroArtViewport"></div>
+        </aside>
+      </section>
+
+      <!--
+        Audio Player
+        Automatically checks ../music/Vindicta.(mp3|wav|ogg|m4a|flac|webm|aac).
+        To override with a custom filename, add data-audio-src="../music/Your_Song.mp3" to the section below.
+      -->
+      <section id="playerMount" aria-label="Vindicta audio player"></section>
+
+      <!-- ADD ANY EXTRA SECTIONS (song link, notes, lyrics, etc.) BELOW THIS LINE -->
+    </div>
+  </main>
+
+  <script src="../data/heroes.js"></script>
+  <script src="../js/art-loader.js"></script>
+  <script src="../js/player.js"></script>
+  <script src="../js/hero-page.js"></script>
+</body>
+</html>

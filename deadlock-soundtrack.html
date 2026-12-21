@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deadlock Soundtrack</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg: #0b0e0f;
+  --surface: #121719;
+  --surface-glass: rgba(14, 18, 20, 0.78);
+  --bone: #f2e9d8;
+  --cream: #d9ceba;
+  --muted: #8d9693;
+  --amber: #e8a849;
+  --hero-accent: #e8a849;
+  --hero-accent-2: #3f8482;
+  --border: rgba(242, 233, 216, 0.12);
+  --border-accent: rgba(232, 168, 73, 0.28);
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-stamp: 'Oswald', Impact, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--bone);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input { font-family: inherit; color: inherit; }
+
+/* ---------- Nav ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(11, 14, 15, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.16em;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.nav-brand .eye-mark {
+  width: 26px;
+  height: 26px;
+  color: var(--amber);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--hero-accent);
+  color: var(--bone);
+}
+
+/* ---------- Gallery Hub ---------- */
+.filter-bar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-input-wrap {
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.search-input-wrap input {
+  width: 100%;
+  padding: 0.58rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--bone);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.search-input-wrap input:focus {
+  border-color: var(--amber);
+}
+
+.site-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+  padding: 0.42rem 0.95rem 0.42rem 0.85rem;
+  border-left: 2px solid var(--amber);
+  background: linear-gradient(90deg, rgba(232, 168, 73, 0.10), transparent);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pill {
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--cream);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pill.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0e0f;
+}
+
+.roster-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 1.1rem;
+}
+
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--hero-accent);
+}
+
+.hero-card-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0d1112;
+}
+
+.hero-card-media svg.poster-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Merged portrait + background layers */
+.hero-composite {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1112;
+}
+
+.art-layer-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.hero-composite .art-layer-bg {
+  filter: brightness(0.72) saturate(1.05);
+}
+
+.art-layer-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+  transform: scale(1.04);
+  transform-origin: center bottom;
+}
+
+.art-layer-portrait-solo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+}
+
+.hero-card-body {
+  padding: 0.75rem 0.9rem;
+}
+
+.hero-card-name {
+  margin: 0;
+  font-family: var(--font-stamp);
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.hero-card-type {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Individual Hero Page ---------- */
+.hero-page-stage {
+  position: relative;
+  min-height: calc(100vh - 58px);
+  display: flex;
+  align-items: center;
+}
+
+.hero-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+.hero-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: brightness(0.55) saturate(1.02);
+  transition: opacity 0.35s ease;
+}
+
+.hero-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11,14,15,0.58) 0%, rgba(11,14,15,0.22) 45%, rgba(11,14,15,0.84) 100%);
+}
+
+.hero-page-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.hero-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: end;
+  margin-bottom: 1.75rem;
+}
+
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hero-accent);
+  margin-bottom: 0.45rem;
+}
+
+.hero-display-name {
+  margin: 0;
+  font-family: var(--font-stamp);
+  font-size: clamp(3rem, 7.5vw, 5.8rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.hero-art-showcase {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0d1112;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+.hero-art-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: #0d1112;
+}
+
+.hero-art-viewport svg.poster-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.art-switcher {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 0.45rem 0.6rem;
+  background: rgba(11, 14, 15, 0.9);
+  border-top: 1px solid var(--border);
+}
+
+.mini-tab {
+  padding: 0.24rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mini-tab.active {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+  color: #0b0e0f;
+  font-weight: 700;
+}
+
+/* ---------- Minimal Deadlock Audio Player ---------- */
+.dl-player {
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  border-radius: 12px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.dl-player-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: center;
+}
+
+.dl-turntable {
+  position: relative;
+  width: clamp(132px, 16vw, 176px);
+  height: clamp(132px, 16vw, 176px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dl-ring-canvas {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  pointer-events: none;
+}
+
+.dl-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, #0f1416 0px, #0f1416 2.5px, #1d2528 3.5px, #0f1416 4.5px);
+  border: 2px solid color-mix(in srgb, var(--hero-accent) 60%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 18px rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: recordSpin 6s linear infinite;
+  animation-play-state: paused;
+}
+
+.dl-disc-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    transparent 0deg,
+    rgba(242, 233, 216, 0.14) 22deg,
+    transparent 48deg,
+    transparent 180deg,
+    rgba(242, 233, 216, 0.10) 202deg,
+    transparent 228deg,
+    transparent 360deg
+  );
+  pointer-events: none;
+}
+
+.dl-disc-label {
+  position: relative;
+  z-index: 2;
+  width: 48%;
+  height: 48%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #141a1c 0%, #0b0e0f 70%);
+  border: 2px solid color-mix(in srgb, var(--hero-accent) 85%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+}
+
+.dl-player.is-playing .dl-disc {
+  animation-play-state: running;
+}
+
+.dl-disc .eye-core {
+  width: 72%;
+  height: 72%;
+  color: var(--bone);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--hero-accent) 45%, transparent));
+}
+
+/* Pivoting brass tonearm */
+.dl-tonearm {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  width: 18px;
+  height: 112px;
+  transform-origin: 9px 9px;
+  transform: rotate(0deg);
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.dl-player.is-playing .dl-tonearm {
+  transform: rotate(24deg);
+}
+
+.dl-tonearm-pivot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5c362, #9e6a20);
+  border: 2px solid #0b0e0f;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+.dl-tonearm-bar {
+  position: absolute;
+  top: 14px;
+  left: 7px;
+  width: 4px;
+  height: 82px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #b88435, #f2e9d8, #8c5e1c);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+}
+
+.dl-tonearm-head {
+  position: absolute;
+  bottom: 6px;
+  left: 2px;
+  width: 12px;
+  height: 18px;
+  border-radius: 2px;
+  background: #1d2426;
+  border: 1px solid var(--hero-accent);
+  transform: rotate(18deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes recordSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.dl-player-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.dl-track-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: var(--bone);
+}
+
+.dl-track-status {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.dl-track-status.ready {
+  color: #63d997;
+}
+
+.dl-bars-canvas {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+
+.dl-scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.dl-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(242, 233, 216, 0.16);
+  outline: none;
+  cursor: pointer;
+}
+
+.dl-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--hero-accent);
+  border: 2px solid var(--bone);
+  cursor: pointer;
+}
+
+.dl-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--hero-accent);
+  border: 2px solid var(--bone);
+  cursor: pointer;
+}
+
+.dl-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dl-transport {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dl-play-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--bone);
+  background: var(--hero-accent);
+  color: #0b0e0f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.dl-play-btn:hover { transform: scale(1.05); }
+
+.dl-ctrl-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.dl-ctrl-btn:hover,
+.dl-ctrl-btn.active {
+  border-color: var(--hero-accent);
+  color: var(--hero-accent);
+}
+
+.dl-extras {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dl-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 120px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 780px) {
+  .hero-top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dl-player-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .dl-player-main { width: 100%; }
+  .dl-volume { width: 100%; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="nav-brand" href="#">
+      <span class="eye-mark" id="brandEye"></span>
+      <span>DEADLOCK</span>
+    </a>
+    <nav class="nav-actions" id="navActions"></nav>
+  </header>
+
+  <!-- Gallery View (shown when URL hash is empty) -->
+  <div id="galleryView">
+    <section class="filter-bar">
+      <div class="search-input-wrap">
+        <input id="heroSearch" type="search" placeholder="Search heroes…" autocomplete="off"/>
+      </div>
+      <span class="site-subtitle">Un-official Official Music taste showcase</span>
+    </section>
+    <main class="roster-grid" id="rosterGrid"></main>
+  </div>
+
+  <!-- Hero Page View (shown when URL hash matches a hero fileKey, e.g. #The_Doorman) -->
+  <main class="hero-page-stage" id="heroView" style="display:none;">
+    <div class="hero-backdrop" aria-hidden="true">
+      <img class="hero-backdrop-img" id="heroBackdropImg" alt="" style="opacity:0;"/>
+      <div class="hero-backdrop-scrim"></div>
+    </div>
+
+    <div class="hero-page-content">
+      <section class="hero-top-grid">
+        <div>
+          <!-- Official Deadlock hero type and tags (edit data in DEADLOCK_HEROES below if needed) -->
+          <div class="hero-kicker" id="heroMeta"></div>
+          <h1 class="hero-display-name" id="heroName"></h1>
+          <!-- Optional custom text slot: rendered automatically if you add a "note" field to any hero in DEADLOCK_HEROES -->
+          <p id="heroNote" style="margin-top:0.75rem;color:var(--cream);max-width:52ch;display:none;"></p>
+        </div>
+
+        <aside class="hero-art-showcase">
+          <div class="hero-art-viewport" id="heroArtViewport"></div>
+        </aside>
+      </section>
+
+      <!--
+        Audio Player
+        Automatically checks music/<fileKey>.(mp3|wav|ogg|m4a|flac|webm|aac).
+        To override a specific hero's audio path, add:  audioSrc: "music/Your_Song.mp3"
+        to that hero's entry inside DEADLOCK_HEROES below.
+      -->
+      <section id="playerMount"></section>
+    </div>
+  </main>
+
+  <script>
+/*
+ * Deadlock Soundtrack — Hero Roster Data
+ * Only official Deadlock hero_type and tags from api.deadlock-api.com are included.
+ * Audio files are loaded from: music/<fileKey>.<ext> (e.g. Grey_Talon.mp3)
+ * Local images are loaded from: assets/images/<fileKey>.<ext>
+ */
+
+window.DEADLOCK_AUDIO_EXTS = ['mp3', 'wav', 'ogg', 'm4a', 'flac', 'webm', 'aac'];
+window.DEADLOCK_IMAGE_EXTS = ['webp', 'jpg', 'jpeg', 'png'];
+
+window.DEADLOCK_HEROES = [
+  {
+    "name": "Abrams",
+    "fileKey": "Abrams",
+    "heroType": "Brawler",
+    "tags": [
+      "Tank",
+      "Brawler",
+      "Bull-Headed"
+    ],
+    "accent": "#4e8ea8",
+    "accentSecondary": "#d98a3b"
+  },
+  {
+    "name": "Apollo",
+    "fileKey": "Apollo",
+    "heroType": "Assassin",
+    "tags": [
+      "Finesse",
+      "Mobility",
+      "A Cut Above"
+    ],
+    "accent": "#f0b84c",
+    "accentSecondary": "#3b7c8a"
+  },
+  {
+    "name": "Baba",
+    "fileKey": "Baba",
+    "heroType": "Mystic",
+    "tags": [
+      "Cackling",
+      "Beady",
+      "Hexing"
+    ],
+    "accent": "#9a79c4",
+    "accentSecondary": "#d49a47"
+  },
+  {
+    "name": "Bebop",
+    "fileKey": "Bebop",
+    "heroType": "Brawler",
+    "tags": [
+      "Hook",
+      "Bomb",
+      "Punch"
+    ],
+    "accent": "#e38834",
+    "accentSecondary": "#589c9e"
+  },
+  {
+    "name": "Billy",
+    "fileKey": "Billy",
+    "heroType": "Brawler",
+    "tags": [
+      "Punk",
+      "Chaotic",
+      "G.O.A.T."
+    ],
+    "accent": "#d94f3d",
+    "accentSecondary": "#f0b84c"
+  },
+  {
+    "name": "Calico",
+    "fileKey": "Calico",
+    "heroType": "Assassin",
+    "tags": [
+      "Tricksy",
+      "Slippery",
+      "Burst Damage"
+    ],
+    "accent": "#e0a24b",
+    "accentSecondary": "#6b4c7a"
+  },
+  {
+    "name": "Celeste",
+    "fileKey": "Celeste",
+    "heroType": "Mystic",
+    "tags": [
+      "Performer",
+      "Disruptive",
+      "Dazzling"
+    ],
+    "accent": "#d6a4ff",
+    "accentSecondary": "#f2c15a"
+  },
+  {
+    "name": "Deadman Danny",
+    "fileKey": "Deadman_Danny",
+    "heroType": "Marksman",
+    "tags": [
+      "Reckless",
+      "High-flying",
+      "Explosive"
+    ],
+    "accent": "#e0633f",
+    "accentSecondary": "#c7a45a"
+  },
+  {
+    "name": "Drifter",
+    "fileKey": "Drifter",
+    "heroType": "Assassin",
+    "tags": [
+      "Stalker",
+      "Bloodthirsty",
+      "Cruel"
+    ],
+    "accent": "#b83232",
+    "accentSecondary": "#4a5c63"
+  },
+  {
+    "name": "Dynamo",
+    "fileKey": "Dynamo",
+    "heroType": "Healer",
+    "tags": [
+      "Teamplay",
+      "Initiator",
+      "Clutch"
+    ],
+    "accent": "#4aa3a2",
+    "accentSecondary": "#e8b354"
+  },
+  {
+    "name": "Graves",
+    "fileKey": "Graves",
+    "heroType": "Mystic",
+    "tags": [
+      "Morbid",
+      "Area Denial",
+      "Necromancer"
+    ],
+    "accent": "#6b946a",
+    "accentSecondary": "#a382c2"
+  },
+  {
+    "name": "Grey Talon",
+    "fileKey": "Grey_Talon",
+    "heroType": "Mystic",
+    "tags": [
+      "Precision",
+      "Hunter",
+      "Area Denial"
+    ],
+    "accent": "#5f9ea0",
+    "accentSecondary": "#e0a24b"
+  },
+  {
+    "name": "Haze",
+    "fileKey": "Haze",
+    "heroType": "Assassin",
+    "tags": [
+      "Assassin",
+      "Stealthy",
+      "Lethal"
+    ],
+    "accent": "#f0a63a",
+    "accentSecondary": "#3b7e80"
+  },
+  {
+    "name": "Holliday",
+    "fileKey": "Holliday",
+    "heroType": "Marksman",
+    "tags": [
+      "Crackshot",
+      "Explosive",
+      "Apprehender"
+    ],
+    "accent": "#d9913b",
+    "accentSecondary": "#4d7c8a"
+  },
+  {
+    "name": "Infernus",
+    "fileKey": "Infernus",
+    "heroType": "Mystic",
+    "tags": [
+      "Arsonist",
+      "Explosive",
+      "Burn Rubber"
+    ],
+    "accent": "#f06a30",
+    "accentSecondary": "#f5be4f"
+  },
+  {
+    "name": "Ivy",
+    "fileKey": "Ivy",
+    "heroType": "Healer",
+    "tags": [
+      "Team-up",
+      "Disruptor",
+      "Rock Solid"
+    ],
+    "accent": "#59a68b",
+    "accentSecondary": "#e6b25c"
+  },
+  {
+    "name": "Kelvin",
+    "fileKey": "Kelvin",
+    "heroType": "Healer",
+    "tags": [
+      "Protector",
+      "Explorer",
+      "Ice Cold"
+    ],
+    "accent": "#5eb8cf",
+    "accentSecondary": "#d9cbb3"
+  },
+  {
+    "name": "Lady Geist",
+    "fileKey": "Lady_Geist",
+    "heroType": "Mystic",
+    "tags": [
+      "Lifesteal",
+      "Self Damage",
+      "Fatale"
+    ],
+    "accent": "#59a87a",
+    "accentSecondary": "#d4af5f"
+  },
+  {
+    "name": "Lash",
+    "fileKey": "Lash",
+    "heroType": "Assassin",
+    "tags": [
+      "Initiator",
+      "High-Flying",
+      "Arrogant"
+    ],
+    "accent": "#e08b36",
+    "accentSecondary": "#47768c"
+  },
+  {
+    "name": "McGinnis",
+    "fileKey": "McGinnis",
+    "heroType": "Mystic",
+    "tags": [
+      "Inventor",
+      "Support",
+      "Disruption"
+    ],
+    "accent": "#cc883b",
+    "accentSecondary": "#588b8b"
+  },
+  {
+    "name": "Mina",
+    "fileKey": "Mina",
+    "heroType": "Mystic",
+    "tags": [
+      "Harasser",
+      "Nimble",
+      "Vexing"
+    ],
+    "accent": "#c44569",
+    "accentSecondary": "#e8b65a"
+  },
+  {
+    "name": "Mirage",
+    "fileKey": "Mirage",
+    "heroType": "Assassin",
+    "tags": [
+      "Bodyguard",
+      "Traveller",
+      "Focused"
+    ],
+    "accent": "#d9a44a",
+    "accentSecondary": "#3d8b8c"
+  },
+  {
+    "name": "Mo & Krill",
+    "fileKey": "Mo_and_Krill",
+    "heroType": "Brawler",
+    "tags": [
+      "Tag-Team",
+      "Initiator",
+      "Burrower"
+    ],
+    "accent": "#9c784e",
+    "accentSecondary": "#4d9685"
+  },
+  {
+    "name": "Nurse Harrow",
+    "fileKey": "Nurse_Harrow",
+    "heroType": "Healer",
+    "tags": [
+      "Strict",
+      "Terrifying",
+      "Savior"
+    ],
+    "accent": "#7ab5a6",
+    "accentSecondary": "#c74b4b"
+  },
+  {
+    "name": "Paige",
+    "fileKey": "Paige",
+    "heroType": "Healer",
+    "tags": [
+      "Helpful",
+      "Protector",
+      "Booksmart"
+    ],
+    "accent": "#e0b063",
+    "accentSecondary": "#5b8f7a"
+  },
+  {
+    "name": "Paradox",
+    "fileKey": "Paradox",
+    "heroType": "Marksman",
+    "tags": [
+      "Calculated",
+      "Disruptor",
+      "Tactician"
+    ],
+    "accent": "#4da3c4",
+    "accentSecondary": "#e8b34f"
+  },
+  {
+    "name": "Pocket",
+    "fileKey": "Pocket",
+    "heroType": "Assassin",
+    "tags": [
+      "Trickster",
+      "Burst Damage",
+      "Frogs"
+    ],
+    "accent": "#7b68a6",
+    "accentSecondary": "#5ab0a5"
+  },
+  {
+    "name": "Rat King",
+    "fileKey": "Rat_King",
+    "heroType": "Brawler",
+    "tags": [
+      "Scrappy",
+      "Regal",
+      "Tenacious"
+    ],
+    "accent": "#8f7d52",
+    "accentSecondary": "#68a357"
+  },
+  {
+    "name": "Rem",
+    "fileKey": "Rem",
+    "heroType": "Healer",
+    "tags": [
+      "Helpful",
+      "Tiny",
+      "zZzzZ"
+    ],
+    "accent": "#8f9fd9",
+    "accentSecondary": "#e0b35e"
+  },
+  {
+    "name": "Seven",
+    "fileKey": "Seven",
+    "heroType": "Mystic",
+    "tags": [
+      "High Voltage",
+      "Merciless",
+      "Area Denial"
+    ],
+    "accent": "#f0b83a",
+    "accentSecondary": "#4aa3ba"
+  },
+  {
+    "name": "Shiv",
+    "fileKey": "Shiv",
+    "heroType": "Brawler",
+    "tags": [
+      "Rage",
+      "Bleed",
+      "Repeat"
+    ],
+    "accent": "#c94c4c",
+    "accentSecondary": "#e0a24b"
+  },
+  {
+    "name": "Silver",
+    "fileKey": "Silver",
+    "heroType": "Brawler",
+    "tags": [
+      "Feral",
+      "Hot Mess",
+      "Transformation"
+    ],
+    "accent": "#b8c4c9",
+    "accentSecondary": "#d99a45"
+  },
+  {
+    "name": "Solomon",
+    "fileKey": "Solomon",
+    "heroType": "Mystic",
+    "tags": [
+      "Strategist",
+      "Focused",
+      "Checkmate"
+    ],
+    "accent": "#c9a24e",
+    "accentSecondary": "#486e75"
+  },
+  {
+    "name": "The Doorman",
+    "fileKey": "The_Doorman",
+    "heroType": "Mystic",
+    "tags": [
+      "Disorienting",
+      "Map Control",
+      "Mind Games"
+    ],
+    "accent": "#c99b4a",
+    "accentSecondary": "#346966"
+  },
+  {
+    "name": "The Magnificent Sinclair",
+    "fileKey": "The_Magnificent_Sinclair",
+    "heroType": "Mystic",
+    "tags": [
+      "Trickster",
+      "Copycat",
+      "Versatile"
+    ],
+    "accent": "#9a5eb5",
+    "accentSecondary": "#f0b84c"
+  },
+  {
+    "name": "Venator",
+    "fileKey": "Venator",
+    "heroType": "Marksman",
+    "tags": [
+      "Devout",
+      "Arms Expert",
+      "Tactical"
+    ],
+    "accent": "#6e8c7a",
+    "accentSecondary": "#c9883b"
+  },
+  {
+    "name": "Victor",
+    "fileKey": "Victor",
+    "heroType": "Brawler",
+    "tags": [
+      "You",
+      "Can't",
+      "Kill Me"
+    ],
+    "accent": "#7a8a73",
+    "accentSecondary": "#b84b3e"
+  },
+  {
+    "name": "Vindicta",
+    "fileKey": "Vindicta",
+    "heroType": "Marksman",
+    "tags": [
+      "Sniper",
+      "Soaring",
+      "One Shot Kill"
+    ],
+    "accent": "#578fb8",
+    "accentSecondary": "#e8d9be"
+  },
+  {
+    "name": "Violet",
+    "fileKey": "Violet",
+    "heroType": "Mystic",
+    "tags": [
+      "Ambitious",
+      "Nimble",
+      "Creative"
+    ],
+    "accent": "#9f63c4",
+    "accentSecondary": "#4aa3a0"
+  },
+  {
+    "name": "Viscous",
+    "fileKey": "Viscous",
+    "heroType": "Brawler",
+    "tags": [
+      "Evasive",
+      "Disruptor",
+      "Gooey"
+    ],
+    "accent": "#42b89a",
+    "accentSecondary": "#f0b84c"
+  },
+  {
+    "name": "Vyper",
+    "fileKey": "Vyper",
+    "heroType": "Assassin",
+    "tags": [
+      "Gunner",
+      "Slippery",
+      "Rat-a-Tat"
+    ],
+    "accent": "#59a662",
+    "accentSecondary": "#e0a24b"
+  },
+  {
+    "name": "Warden",
+    "fileKey": "Warden",
+    "heroType": "Brawler",
+    "tags": [
+      "Initiator",
+      "Fearless",
+      "One Man Army"
+    ],
+    "accent": "#4f7a9c",
+    "accentSecondary": "#d9a44a"
+  },
+  {
+    "name": "Wraith",
+    "fileKey": "Wraith",
+    "heroType": "Marksman",
+    "tags": [
+      "Duelist",
+      "Isolator",
+      "Telekinetic"
+    ],
+    "accent": "#8d5bc7",
+    "accentSecondary": "#e6b25c"
+  },
+  {
+    "name": "Yamato",
+    "fileKey": "Yamato",
+    "heroType": "Assassin",
+    "tags": [
+      "Relentless",
+      "Acrobatics",
+      "Pursuer"
+    ],
+    "accent": "#d65353",
+    "accentSecondary": "#f2e9d8"
+  }
+];
+
+  </script>
+  <script>
+/*
+ * Deadlock Soundtrack — Art Loader & Noir Poster Generator
+ * --------------------------------------------------------
+ * Resolution order for each hero's artwork:
+ *   1. Local portrait/gameplay in assets/images/<fileKey>.(jpg|jpeg|png|webp)
+ *      (Haze already ships with both attached screenshots!)
+ *   2. Live official portrait from https://assets.deadlock-api.com/v2/heroes
+ *      (cached in sessionStorage so it loads once per session)
+ *   3. Bespoke halftone noir SVG poster matching the attached Haze card style
+ */
+
+window.DeadlockArt = (function () {
+  const EYE_SVG = `
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="5"/>
+      <circle cx="50" cy="50" r="24" stroke="currentColor" stroke-width="4"/>
+      <circle cx="50" cy="50" r="10" fill="currentColor"/>
+      <line x1="50" y1="4" x2="50" y2="26" stroke="currentColor" stroke-width="4"/>
+      <line x1="50" y1="74" x2="50" y2="96" stroke="currentColor" stroke-width="4"/>
+      <line x1="4" y1="50" x2="26" y2="50" stroke="currentColor" stroke-width="4"/>
+      <line x1="74" y1="50" x2="96" y2="50" stroke="currentColor" stroke-width="4"/>
+      <line x1="17" y1="17" x2="33" y2="33" stroke="currentColor" stroke-width="4"/>
+      <line x1="67" y1="67" x2="83" y2="83" stroke="currentColor" stroke-width="4"/>
+      <line x1="83" y1="17" x2="67" y2="33" stroke="currentColor" stroke-width="4"/>
+      <line x1="33" y1="67" x2="17" y2="83" stroke="currentColor" stroke-width="4"/>
+    </svg>`;
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function makePosterSvg(hero, mode) {
+    const safeName = escapeXml(hero.name.toUpperCase());
+    const safeRole = escapeXml((hero.heroType || '').toUpperCase());
+    const fontSize = hero.name.length > 16 ? 42 : hero.name.length > 11 ? 56 : 72;
+    const id = 'p_' + hero.fileKey.replace(/[^a-zA-Z0-9]/g, '') + '_' + (mode || 'card');
+    const c1 = hero.accent || '#e8a849';
+    const c2 = hero.accentSecondary || '#3f8482';
+
+    return `
+      <svg class="poster-fallback" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${safeName} Deadlock poster">
+        <defs>
+          <radialGradient id="${id}_glow" cx="62%" cy="42%" r="58%">
+            <stop offset="0%" stop-color="${c1}" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="${c1}" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#0b0e0f" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="${id}_bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0a0d0e"/>
+            <stop offset="50%" stop-color="#141e20"/>
+            <stop offset="100%" stop-color="${c2}" stop-opacity="0.55"/>
+          </linearGradient>
+          <pattern id="${id}_dots" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#f2e9d8" fill-opacity="0.13"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="450" fill="url(#${id}_bg)"/>
+        <!-- Diagonal noir slash matching Haze portrait -->
+        <polygon points="350,0 800,0 800,450 220,450" fill="${c2}" fill-opacity="0.16"/>
+        <polygon points="410,0 740,0 600,450 270,450" fill="#182022" fill-opacity="0.65"/>
+        <!-- Sunburst occult disc -->
+        <circle cx="510" cy="205" r="165" fill="url(#${id}_glow)"/>
+        <circle cx="510" cy="205" r="128" fill="${c1}" fill-opacity="0.88"/>
+        <!-- Subtle architectural lines -->
+        <g stroke="#f2e9d8" stroke-opacity="0.10" stroke-width="1.5">
+          <line x1="0" y1="120" x2="290" y2="450"/>
+          <line x1="60" y1="0" x2="340" y2="450"/>
+          <line x1="120" y1="0" x2="400" y2="450"/>
+          <line x1="660" y1="0" x2="800" y2="210"/>
+        </g>
+        <!-- Deadlock segmented eye crest inside disc -->
+        <g transform="translate(410, 105) scale(2)" opacity="0.92" color="#0d1213">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#0d1213" stroke-width="5"/>
+          <circle cx="50" cy="50" r="20" fill="none" stroke="#0d1213" stroke-width="4"/>
+          <circle cx="50" cy="50" r="8" fill="#0d1213"/>
+          <line x1="50" y1="10" x2="50" y2="30" stroke="#0d1213" stroke-width="4"/>
+          <line x1="50" y1="70" x2="50" y2="90" stroke="#0d1213" stroke-width="4"/>
+          <line x1="10" y1="50" x2="30" y2="50" stroke="#0d1213" stroke-width="4"/>
+          <line x1="70" y1="50" x2="90" y2="50" stroke="#0d1213" stroke-width="4"/>
+          <line x1="22" y1="22" x2="36" y2="36" stroke="#0d1213" stroke-width="3.5"/>
+          <line x1="64" y1="64" x2="78" y2="78" stroke="#0d1213" stroke-width="3.5"/>
+          <line x1="78" y1="22" x2="64" y2="36" stroke="#0d1213" stroke-width="3.5"/>
+          <line x1="36" y1="64" x2="22" y2="78" stroke="#0d1213" stroke-width="3.5"/>
+        </g>
+        <!-- Halftone grain -->
+        <rect width="800" height="450" fill="url(#${id}_dots)"/>
+        <!-- Sharp corner accent shard -->
+        <polygon points="560,360 800,190 800,450 510,450" fill="${c1}" fill-opacity="0.72"/>
+        <!-- Role eyebrow -->
+        <text x="48" y="340" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="5" fill="${c1}">${safeRole}</text>
+        <!-- Bold distressed title stamp -->
+        <text x="44" y="408" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="${fontSize}" letter-spacing="4" fill="#f2e9d8" stroke="#0b0e0f" stroke-width="4" paint-order="stroke">${safeName}</text>
+      </svg>`;
+  }
+
+  // Try to load an image URL into a Promise (resolves URL or rejects)
+  function probeImage(url) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(url);
+      img.onerror = () => reject(new Error('not found'));
+      img.src = url;
+    });
+  }
+
+  // Fetch & cache official Deadlock API hero image map in sessionStorage
+  let apiPromise = null;
+  function fetchApiHeroMap() {
+    const cacheKey = 'deadlock_api_heroes_v2';
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) return Promise.resolve(JSON.parse(cached));
+    } catch (_) {}
+
+    if (apiPromise) return apiPromise;
+    apiPromise = fetch('https://api.deadlock-api.com/v1/assets/heroes', { mode: 'cors' })
+      .then((res) => {
+        if (!res.ok) throw new Error('API error');
+        return res.json();
+      })
+      .then((list) => {
+        const map = {};
+        (list || []).forEach((h) => {
+          if (!h || !h.name) return;
+          const norm = normalizeName(h.name);
+          const imgs = h.images || {};
+          const entry = {
+            portrait:
+              imgs.icon_hero_card_webp ||
+              imgs.icon_hero_card ||
+              imgs.icon_image_small_webp ||
+              imgs.top_bar_vertical_image_webp ||
+              null,
+            gameplay:
+              imgs.background_image_webp ||
+              imgs.background_image ||
+              imgs.hero_card_gloat_webp ||
+              imgs.icon_hero_card_webp ||
+              null
+          };
+          map[norm] = entry;
+          if (norm === 'sinclair') map['themagnificentsinclair'] = entry;
+        });
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify(map));
+        } catch (_) {}
+        return map;
+      })
+      .catch(() => ({}));
+    return apiPromise;
+  }
+
+  function normalizeName(name) {
+    return String(name || '')
+      .toLowerCase()
+      .replace(/&/g, 'and')
+      .replace(/[^a-z0-9]/g, '');
+  }
+
+  async function resolveHeroImage(hero, mode, basePath) {
+    basePath = basePath || '';
+    const isGameplay = mode === 'gameplay';
+
+    // 1. Explicit pre-bundled local files (e.g. Haze)
+    const explicit = isGameplay ? hero.localGameplay : hero.localPortrait;
+    if (explicit) {
+      const url = basePath + explicit;
+      try {
+        return { url: await probeImage(url), source: 'local' };
+      } catch (_) {}
+    }
+
+    // 2. Check standard local drop-in names: assets/images/<fileKey>[_gameplay].(jpg|jpeg|png|webp)
+    const suffix = isGameplay ? '_gameplay' : '';
+    const exts = window.DEADLOCK_IMAGE_EXTS || ['jpg', 'jpeg', 'png', 'webp'];
+    for (const ext of exts) {
+      const candidate = `${basePath}assets/images/${hero.fileKey}${suffix}.${ext}`;
+      try {
+        return { url: await probeImage(candidate), source: 'local' };
+      } catch (_) {}
+    }
+
+    // 3. Try live official Deadlock API (when user opens site with internet)
+    const map = await fetchApiHeroMap();
+    const entry = map[normalizeName(hero.name)] || map[normalizeName(hero.fileKey)];
+    if (entry) {
+      const apiUrl = isGameplay ? (entry.gameplay || entry.portrait) : (entry.portrait || entry.gameplay);
+      if (apiUrl) {
+        try {
+          return { url: await probeImage(apiUrl), source: 'deadlock-api' };
+        } catch (_) {}
+      }
+    }
+
+    // 4. Bespoke fallback poster
+    return { url: null, source: 'poster' };
+  }
+
+  return {
+    EYE_SVG,
+    makePosterSvg,
+    resolveHeroImage,
+    probeImage
+  };
+})();
+
+  </script>
+  <script>
+/*
+ * Deadlock Soundtrack — Minimal Occult Audio Player
+ * Auto-loads: ../music/<fileKey>.(mp3|wav|ogg|m4a|flac|webm|aac)
+ */
+
+window.DeadlockPlayer = (function () {
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function mount(container, hero, opts) {
+    opts = opts || {};
+    const musicBase = opts.musicBase || '../music/';
+    const prevHref = opts.prevHref || null;
+    const nextHref = opts.nextHref || null;
+    const exts = window.DEADLOCK_AUDIO_EXTS || ['mp3', 'wav', 'ogg', 'm4a', 'flac', 'webm', 'aac'];
+
+    container.className = 'dl-player';
+    container.innerHTML = `
+      <div class="dl-player-layout">
+        <div class="dl-turntable">
+          <canvas class="dl-ring-canvas" width="240" height="240"></canvas>
+          <div class="dl-disc" id="dlDisc">
+            <div class="dl-disc-sheen" aria-hidden="true"></div>
+            <div class="dl-disc-label">
+              <div class="eye-core">${window.DeadlockArt.EYE_SVG}</div>
+            </div>
+          </div>
+          <div class="dl-tonearm" aria-hidden="true">
+            <div class="dl-tonearm-pivot"></div>
+            <div class="dl-tonearm-bar"></div>
+            <div class="dl-tonearm-head"></div>
+          </div>
+        </div>
+
+        <div class="dl-player-main">
+          <div class="dl-track-meta">
+            <div class="dl-track-title" id="dlTrackTitle">${hero.name}</div>
+            <div class="dl-track-status" id="dlStatusText"></div>
+          </div>
+
+          <canvas class="dl-bars-canvas" id="dlBars" width="640" height="44"></canvas>
+
+          <div class="dl-scrub-row">
+            <span id="dlCurTime">0:00</span>
+            <input class="dl-range" id="dlSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"/>
+            <span id="dlDurTime">0:00</span>
+          </div>
+
+          <div class="dl-controls">
+            <div class="dl-transport">
+              ${prevHref ? `<a class="dl-ctrl-btn" href="${prevHref}" aria-label="Previous hero">⏮</a>` : ''}
+              <button class="dl-ctrl-btn" id="dlBack10" type="button" aria-label="Rewind 10s">−10</button>
+              <button class="dl-play-btn" id="dlPlayBtn" type="button" aria-label="Play / Pause">
+                <svg id="dlPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </button>
+              <button class="dl-ctrl-btn" id="dlFwd10" type="button" aria-label="Forward 10s">+10</button>
+              ${nextHref ? `<a class="dl-ctrl-btn" href="${nextHref}" aria-label="Next hero">⏭</a>` : ''}
+            </div>
+
+            <div class="dl-extras">
+              <button class="dl-ctrl-btn" id="dlLoopBtn" type="button" aria-label="Loop">↻</button>
+              <div class="dl-volume">
+                <button class="dl-ctrl-btn" id="dlMuteBtn" type="button" aria-label="Mute" style="width:32px;height:32px;flex-shrink:0;">🔊</button>
+                <input class="dl-range" id="dlVol" type="range" min="0" max="1" step="0.01" value="0.82" aria-label="Volume"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <audio id="dlAudio" preload="metadata"></audio>
+    `;
+
+    const audio = container.querySelector('#dlAudio');
+    const playBtn = container.querySelector('#dlPlayBtn');
+    const playIcon = container.querySelector('#dlPlayIcon');
+    const seek = container.querySelector('#dlSeek');
+    const curTimeEl = container.querySelector('#dlCurTime');
+    const durTimeEl = container.querySelector('#dlDurTime');
+    const vol = container.querySelector('#dlVol');
+    const muteBtn = container.querySelector('#dlMuteBtn');
+    const loopBtn = container.querySelector('#dlLoopBtn');
+    const back10 = container.querySelector('#dlBack10');
+    const fwd10 = container.querySelector('#dlFwd10');
+    const statusText = container.querySelector('#dlStatusText');
+    const ringCanvas = container.querySelector('.dl-ring-canvas');
+    const barsCanvas = container.querySelector('#dlBars');
+
+    const ringCtx = ringCanvas.getContext('2d');
+    const barsCtx = barsCanvas.getContext('2d');
+
+    audio.volume = Number(vol.value);
+
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    let sourceCreated = false;
+    let isLoaded = false;
+    let phase = 0;
+
+    function ensureAudioGraph() {
+      if (sourceCreated) {
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return;
+      }
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        const src = audioCtx.createMediaElementSource(audio);
+        src.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+        sourceCreated = true;
+      } catch (_) {}
+    }
+
+    function setPlayIcon(playing) {
+      playIcon.innerHTML = playing
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+        : '<polygon points="6,4 20,12 6,20"/>';
+      container.classList.toggle('is-playing', playing);
+    }
+
+    async function probeLocalMusic() {
+      // Optional manual override: set data-audio-src="../music/YourFile.mp3" on #playerMount
+      const manualSrc = container.dataset.audioSrc;
+      if (manualSrc) {
+        audio.src = manualSrc;
+        audio.load();
+        isLoaded = true;
+        statusText.textContent = manualSrc.split('/').pop();
+        statusText.classList.add('ready');
+        return;
+      }
+
+      if (!/^https?:$/i.test(location.protocol)) {
+        audio.src = `${musicBase}${hero.fileKey}.mp3`;
+        return;
+      }
+      for (const ext of exts) {
+        const candidate = `${musicBase}${hero.fileKey}.${ext}`;
+        try {
+          const res = await fetch(candidate, { method: 'HEAD' });
+          if (res.ok) {
+            audio.src = candidate;
+            audio.load();
+            isLoaded = true;
+            statusText.textContent = `${hero.fileKey}.${ext}`;
+            statusText.classList.add('ready');
+            return;
+          }
+        } catch (_) {}
+      }
+    }
+
+    probeLocalMusic();
+
+    playBtn.addEventListener('click', () => {
+      if (!audio.src) return;
+      ensureAudioGraph();
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('play', () => setPlayIcon(true));
+    audio.addEventListener('pause', () => setPlayIcon(false));
+    audio.addEventListener('ended', () => setPlayIcon(false));
+
+    audio.addEventListener('loadedmetadata', () => {
+      isLoaded = true;
+      durTimeEl.textContent = fmtTime(audio.duration);
+      seek.max = audio.duration || 100;
+      statusText.classList.add('ready');
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (!Number.isFinite(audio.duration)) return;
+      seek.value = audio.currentTime;
+      curTimeEl.textContent = fmtTime(audio.currentTime);
+    });
+
+    seek.addEventListener('input', () => {
+      if (!Number.isFinite(audio.duration)) return;
+      audio.currentTime = Number(seek.value);
+      curTimeEl.textContent = fmtTime(audio.currentTime);
+    });
+
+    back10.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, (audio.currentTime || 0) - 10);
+    });
+
+    fwd10.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || 0, (audio.currentTime || 0) + 10);
+    });
+
+    vol.addEventListener('input', () => {
+      audio.volume = Number(vol.value);
+      audio.muted = audio.volume === 0;
+      muteBtn.textContent = audio.muted ? '🔇' : audio.volume < 0.45 ? '🔉' : '🔊';
+    });
+
+    muteBtn.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+    });
+
+    loopBtn.addEventListener('click', () => {
+      audio.loop = !audio.loop;
+      loopBtn.classList.toggle('active', audio.loop);
+    });
+
+    if (window.__dlKeyHandler) {
+      window.removeEventListener('keydown', window.__dlKeyHandler);
+    }
+    window.__dlKeyHandler = (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        playBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        audio.currentTime = Math.max(0, (audio.currentTime || 0) - 5);
+      } else if (e.key === 'ArrowRight') {
+        audio.currentTime = Math.min(audio.duration || 0, (audio.currentTime || 0) + 5);
+      } else if (e.key.toLowerCase() === 'm') {
+        muteBtn.click();
+      } else if (e.key.toLowerCase() === 'l') {
+        loopBtn.click();
+      }
+    };
+    window.addEventListener('keydown', window.__dlKeyHandler);
+
+    function drawVisualizers() {
+      phase += audio.paused ? 0.012 : 0.04;
+      const accent = hero.accent || '#e8a849';
+      const accent2 = hero.accentSecondary || '#3f8482';
+
+      const levels = analyser && !audio.paused ? (analyser.getByteFrequencyData(freqData), freqData) : null;
+
+      // Subtle ring around turntable
+      const rw = ringCanvas.width;
+      const rh = ringCanvas.height;
+      const cx = rw / 2;
+      const cy = rh / 2;
+      const baseR = 96;
+      const spikes = 40;
+      ringCtx.clearRect(0, 0, rw, rh);
+
+      for (let i = 0; i < spikes; i++) {
+        const ang = (i / spikes) * Math.PI * 2 - Math.PI / 2;
+        const val = levels
+          ? levels[i % levels.length] / 255
+          : (Math.sin(phase * 2 + i * 0.45) * 0.5 + 0.5) * (isLoaded && !audio.paused ? 0.55 : 0.10);
+        const len = 4 + val * 18;
+        ringCtx.beginPath();
+        ringCtx.moveTo(cx + Math.cos(ang) * baseR, cy + Math.sin(ang) * baseR);
+        ringCtx.lineTo(cx + Math.cos(ang) * (baseR + len), cy + Math.sin(ang) * (baseR + len));
+        ringCtx.strokeStyle = i % 2 === 0 ? accent : accent2;
+        ringCtx.globalAlpha = 0.25 + val * 0.7;
+        ringCtx.lineWidth = 2.5;
+        ringCtx.lineCap = 'round';
+        ringCtx.stroke();
+      }
+      ringCtx.globalAlpha = 1;
+
+      // Bar visualizer
+      const bw = barsCanvas.width;
+      const bh = barsCanvas.height;
+      barsCtx.clearRect(0, 0, bw, bh);
+      const count = 48;
+      const gap = 4;
+      const barW = (bw - gap * (count + 1)) / count;
+
+      for (let i = 0; i < count; i++) {
+        const val = levels
+          ? levels[i % levels.length] / 255
+          : (Math.sin(phase * 1.6 + i * 0.32) * 0.5 + 0.5) * (isLoaded && !audio.paused ? 0.55 : 0.12) + 0.03;
+        const barH = Math.max(2, val * (bh - 8));
+        const x = gap + i * (barW + gap);
+        const y = (bh - barH) / 2;
+        barsCtx.fillStyle = i % 3 === 0 ? accent2 : accent;
+        barsCtx.globalAlpha = 0.35 + val * 0.65;
+        barsCtx.fillRect(x, y, barW, barH);
+      }
+      barsCtx.globalAlpha = 1;
+
+      requestAnimationFrame(drawVisualizers);
+    }
+
+    drawVisualizers();
+  }
+
+  return { mount };
+})();
+
+  </script>
+  <script>
+  /*
+   * Single-File Hash Router (Gallery <-> Hero Pages)
+   * Keeps assets in ./assets/images/ and audio in ./music/
+   */
+  (function () {
+    const heroes = window.DEADLOCK_HEROES || [];
+    const brandEye = document.getElementById('brandEye');
+    const navActions = document.getElementById('navActions');
+    const galleryView = document.getElementById('galleryView');
+    const heroView = document.getElementById('heroView');
+    const grid = document.getElementById('rosterGrid');
+    const searchInput = document.getElementById('heroSearch');
+
+    if (brandEye) brandEye.innerHTML = window.DeadlockArt.EYE_SVG;
+
+    let query = '';
+    let galleryRendered = false;
+
+    function cardMedia(hero) {
+      return `
+        <div class="hero-composite">
+          <img class="art-layer-bg" src="assets/images/thumbs/${hero.fileKey}_gameplay.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+          <img class="art-layer-portrait" src="assets/images/${hero.fileKey}.webp" alt="${hero.name}" loading="lazy" decoding="async"/>
+        </div>`;
+    }
+
+    function renderGallery() {
+      const list = heroes.filter((h) => {
+        if (!query) return true;
+        return [h.name, h.heroType, ...(h.tags || [])].join(' ').toLowerCase().includes(query);
+      });
+      grid.innerHTML = list
+        .map(
+          (hero) => `
+          <a class="hero-card" href="#${hero.fileKey}" style="--hero-accent:${hero.accent};--hero-accent-2:${hero.accentSecondary};">
+            <div class="hero-card-media">${cardMedia(hero)}</div>
+            <div class="hero-card-body">
+              <h3 class="hero-card-name">${hero.name}</h3>
+              ${hero.heroType ? `<div class="hero-card-type">${hero.heroType}</div>` : ''}
+            </div>
+          </a>`
+        )
+        .join('');
+      galleryRendered = true;
+    }
+
+    searchInput.addEventListener('input', () => {
+      query = searchInput.value.trim().toLowerCase();
+      renderGallery();
+    });
+
+    function stopCurrentAudio() {
+      const oldAudio = document.querySelector('#playerMount audio');
+      if (oldAudio) {
+        oldAudio.pause();
+        oldAudio.src = '';
+      }
+    }
+
+    function showGallery() {
+      stopCurrentAudio();
+      document.title = 'Deadlock Soundtrack';
+      document.documentElement.style.setProperty('--hero-accent', '#e8a849');
+      document.documentElement.style.setProperty('--hero-accent-2', '#3f8482');
+      navActions.innerHTML = '';
+      heroView.style.display = 'none';
+      galleryView.style.display = '';
+      if (!galleryRendered) renderGallery();
+    }
+
+    function showHero(fileKey) {
+      const idx = heroes.findIndex((h) => h.fileKey === fileKey);
+      if (idx === -1) {
+        showGallery();
+        return;
+      }
+      stopCurrentAudio();
+
+      const hero = heroes[idx];
+      const prevHero = heroes[(idx - 1 + heroes.length) % heroes.length];
+      const nextHero = heroes[(idx + 1) % heroes.length];
+
+      document.title = `${hero.name} — Deadlock`;
+      document.documentElement.style.setProperty('--hero-accent', hero.accent);
+      document.documentElement.style.setProperty('--hero-accent-2', hero.accentSecondary);
+
+      navActions.innerHTML = `
+        <a class="btn btn-ghost" href="#">← All Heroes</a>
+        <a class="btn btn-ghost" href="#${prevHero.fileKey}">← ${prevHero.name}</a>
+        <a class="btn btn-ghost" href="#${nextHero.fileKey}">${nextHero.name} →</a>`;
+
+      const parts = [];
+      if (hero.heroType) parts.push(hero.heroType);
+      if (hero.tags && hero.tags.length) parts.push(...hero.tags);
+      const metaEl = document.getElementById('heroMeta');
+      metaEl.textContent = parts.join(' · ');
+      metaEl.style.display = parts.length ? '' : 'none';
+
+      document.getElementById('heroName').textContent = hero.name;
+
+      const noteEl = document.getElementById('heroNote');
+      if (hero.note) {
+        noteEl.textContent = hero.note;
+        noteEl.style.display = '';
+      } else {
+        noteEl.style.display = 'none';
+      }
+
+      const backdropImg = document.getElementById('heroBackdropImg');
+      backdropImg.src = `assets/images/${hero.fileKey}_gameplay.webp`;
+      backdropImg.style.opacity = '1';
+
+      document.getElementById('heroArtViewport').innerHTML = `
+        <div class="hero-composite">
+          <img class="art-layer-bg" src="assets/images/thumbs/${hero.fileKey}_gameplay.webp" alt="" aria-hidden="true" decoding="async"/>
+          <img class="art-layer-portrait" src="assets/images/${hero.fileKey}.webp" alt="${hero.name}" decoding="async"/>
+        </div>`;
+
+      const mountEl = document.getElementById('playerMount');
+      if (hero.audioSrc) {
+        mountEl.dataset.audioSrc = hero.audioSrc;
+      } else {
+        delete mountEl.dataset.audioSrc;
+      }
+
+      galleryView.style.display = 'none';
+      heroView.style.display = '';
+      window.scrollTo(0, 0);
+
+      window.DeadlockPlayer.mount(mountEl, hero, {
+        musicBase: 'music/',
+        prevHref: `#${prevHero.fileKey}`,
+        nextHref: `#${nextHero.fileKey}`
+      });
+    }
+
+    function route() {
+      const key = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+      if (!key) showGallery();
+      else showHero(key);
+    }
+
+    window.addEventListener('hashchange', route);
+    route();
+  })();
+  </script>
+</body>
+</html>
